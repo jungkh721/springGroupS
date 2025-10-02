@@ -11,6 +11,8 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import com.spring.springGroupS.dao.Study2DAO;
+import com.spring.springGroupS.vo.CrimeVO;
+import com.spring.springGroupS.vo.KakaoAddressVO;
 import com.spring.springGroupS.vo.TransactionVO;
 
 @Service
@@ -128,6 +130,51 @@ public class Study2ServiceImpl implements Study2Service {
 	@Override
 	public void setTransactionUserTotalInput(TransactionVO vo) {
 		study2DAO.setTransactionUserTotalInput(vo);
+	}
+
+	@Override
+	public void setSaveCrimeCheck(CrimeVO vo) {
+		study2DAO.setSaveCrimeCheck(vo);
+	}
+
+	@Override
+	public void setDeleteCrimeCheck(int year) {
+		study2DAO.setDeleteCrimeCheck(year);
+	}
+
+	@Override
+	public List<CrimeVO> setDbListCrimeCheck(int year) {
+		return study2DAO.setDbListCrimeCheck(year);
+	}
+
+	@Override
+	public List<CrimeVO> getDataApiPoliceForm(int year, String policeZone) {
+		return study2DAO.getDataApiPoliceForm(year, policeZone);
+	}
+
+	@Override
+	public CrimeVO getCrimeAnalyze(int year, String policeZone) {
+		return study2DAO.getCrimeAnalyze(year, policeZone);
+	}
+
+	@Override
+	public KakaoAddressVO getKakaoAddressSearch(String address) {
+		return study2DAO.getKakaoAddressSearch(address);
+	}
+
+	@Override
+	public int setKakaoAddressInput(KakaoAddressVO vo) {
+		return study2DAO.setKakaoAddressInput(vo);
+	}
+
+	@Override
+	public List<KakaoAddressVO> getKakaoAddressList() {
+		return study2DAO.getKakaoAddressList();
+	}
+
+	@Override
+	public int setKakaoAddressDelete(String address) {
+		return study2DAO.setKakaoAddressDelete(address);
 	}
 	
 }

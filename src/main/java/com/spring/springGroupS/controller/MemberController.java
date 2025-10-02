@@ -88,13 +88,13 @@ public class MemberController {
 			
 			// 2.쿠키 저장/삭제
 			if(idSave.equals("on")) {
-				Cookie cookieMid = new Cookie("cMid", mid);
+				Cookie cookieMid = new Cookie("cMid", mid);//쿠키생성후 넣기
 				cookieMid.setPath("/");
 				cookieMid.setMaxAge(60*60*24*7);		// 쿠키의 만료시간을 7일로 지정
 				response.addCookie(cookieMid);
 			}
 			else {
-				Cookie[] cookies = request.getCookies();
+				Cookie[] cookies = request.getCookies();//모든쿠키
 				if(cookies != null) {
 					for(int i=0; i<cookies.length; i++) {
 						if(cookies[i].getName().equals("cMid")) {
@@ -144,7 +144,7 @@ public class MemberController {
 			return "redirect:/message/memberLoginNo";
 		}
 	}
-	
+  	
 	// 로그아웃 처리
 	@GetMapping("/memberLogout")
 	public String memberLogoutGet(HttpSession session) {

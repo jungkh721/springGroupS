@@ -379,6 +379,7 @@
       </select>
       <input type="button" value="인증번호받기" onclick="emailCertification()" id="certificationBtn" class="btn btn-success btn-sm" />
     </div>
+    
     <div id="demoSpin" class="mb-3"></div>
     <div id="addContent" style="display:none">
 	    <div class="input-group mb-3">
